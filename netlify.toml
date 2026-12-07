@@ -1,0 +1,47 @@
+[build]
+  publish = "."
+
+# games, 3D viewers and their media moved from /ai/ to /design/ on 2026-10-29
+[[redirects]]
+  from = "/ai/play/*"
+  to = "/design/play/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/ai/viewer/*"
+  to = "/design/viewer/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/ai/media/*"
+  to = "/design/media/:splat"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# the same page at its usual address: without this rule browsers kept the home page for an hour and missed new versions
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# the built room script carries a hash of its contents in its name, so it can be cached for good
+[[headers]]
+  for = "/room/dist/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/room/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

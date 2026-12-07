@@ -1,0 +1,15 @@
+{
+  "name": "karankothari.com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Karan Kothari's portfolio: a 3D room you walk around in, built with three.js and no framework.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node serve.js 4329",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}
